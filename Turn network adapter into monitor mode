@@ -1,0 +1,26 @@
+#check interface name and if it supposrt monitor mode
+lsusb
+iwdev
+ip link show
+iw list
+
+#if supported proceed with stopping network manager (NetworkManager)
+sudo systemctl stop NetworkManager
+
+#set adapter off
+sudo ip link set wlan0 down
+
+#set adapter to monitor mode
+sudo iw dev wlan0 set type monitor
+
+#bring up interface
+sudo ip link set wlan0 up
+
+#verify
+iw dev
+
+#restore normal wifi
+sudo ip link set wlan0 down
+sudo iw dev wlan0 set type managed
+sudo ip link set wlan0 up
+sudo systemctl start NetworkManager
